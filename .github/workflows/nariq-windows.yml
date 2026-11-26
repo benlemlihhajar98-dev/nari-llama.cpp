@@ -42,7 +42,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
+      - name: Recuperer la PR 5 (felix021 feat/int8-prefill)
+        shell: bash
+        run: |
+          git fetch https://github.com/felix021/nari-llama.cpp.git feat/int8-prefill
+          git checkout FETCH_HEAD 
       - name: Read package tag
         shell: bash
         run: echo "TAG=$(cat nariq/TAG)" >> "$GITHUB_ENV"
