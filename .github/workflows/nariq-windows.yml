@@ -33,6 +33,12 @@ jobs:
     runs-on: ${{ inputs.runner || 'windows-2022' }}  # Windows Server 2022: CUDA 12.8 supports Visual Studio 2022's MSVC, not 2026's
     timeout-minutes: 360
     steps:
+      
+      - name: Recuperer la PR 5 (felix021 feat/int8-prefill)
+        shell: bash
+        run: |
+          git fetch https://github.com/felix021/nari-llama.cpp.git feat/int8-prefill
+          git checkout FETCH_HEAD 
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
